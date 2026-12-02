@@ -24,6 +24,7 @@ from genome import (
     generate_random_short_reads,
 )
 import graph_visualization as gv
+from levenshtein import levenshtein_distance
 
 DNA_BASES = set("ATCG")
 
@@ -435,6 +436,20 @@ class TestGraphVisualization(unittest.TestCase):
         second_pixels = mpimg.imread(second)
         self.assertEqual(first_pixels.shape, second_pixels.shape)
         self.assertTrue((first_pixels == second_pixels).all())
+
+
+class TestLevenshteinDistance(unittest.TestCase):
+    def test_distance_between_different_strings(self):
+        self.assertEqual(levenshtein_distance("kitten", "sitting"), 3)
+        self.assertEqual(levenshtein_distance("GATTACA", "GACTATA"), 2)
+
+    def test_empty_strings(self):
+        self.assertEqual(levenshtein_distance("", ""), 0)
+        self.assertEqual(levenshtein_distance("abc", ""), 3)
+        self.assertEqual(levenshtein_distance("", "abc"), 3)
+
+    def test_identical_strings(self):
+        self.assertEqual(levenshtein_distance("genome", "genome"), 0)
 
 
 if __name__ == "__main__":

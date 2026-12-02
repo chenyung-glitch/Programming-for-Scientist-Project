@@ -43,6 +43,10 @@ main.py
 
 * File containing our main analysis scripts. Running it demonstrates assembly of the small synthetic dataset.
 
+levenshtein.py
+
+* File containing a memory-efficient Levenshtein distance function for comparing strings or short biological sequences.
+
 test.py
 
 * File testing our functions with the standard library `unittest` module.
