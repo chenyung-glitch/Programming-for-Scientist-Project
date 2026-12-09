@@ -317,3 +317,14 @@ reconstructed sequence can differ from the true genome even when no code error
 occurred. The tests therefore separate two questions: does the traversal use
 every edge exactly once, and does the assembled sequence match the known
 reference. Only the second question is a claim about accuracy.
+
+## 11. Recursive DFS experiment
+
+The copied coverage and assembly experiment is in
+[`recursive_dfs_experiment.py`](./recursive_dfs_experiment.py). Its functions and
+the added helpers in [`genome.py`](./genome.py) and
+[`de_brujin.py`](./de_brujin.py) are preserved from the nested snapshot without
+algorithm edits. The copied `generate_reads_for_coverage()` and
+`dfs_longest_path()` currently raise runtime errors in their original
+implementations; the experiment is therefore not currently runnable without
+further changes.
