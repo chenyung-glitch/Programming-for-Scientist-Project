@@ -183,3 +183,72 @@ def path_to_sequence(path):
         sequence += node.node_key[-1] # extend sequence
 
     return sequence
+
+
+def dfs_longest_path(graph: DeBruijnGraph, max_steps: int = 2000) -> list[Node]:
+    """
+    Description:
+        - recursive DFS to deepest node
+        - runs on nodes with zero incoming edges to find longest residual assembly
+        - step limit to prevent exponential time traversal
+
+    Input:
+        - DeBruijnGraph (graph obj): graph to traverse
+        - max_steps (int): minimum exploration budget per start node
+
+    Output:
+        - best_path (list[Node]): longest residual assembly discovered
+    """
+
+    if max_steps < 1:
+        raise ValueError("max_steps must be > 0")
+
+    best_path = []
+    budget = max(max_steps, 4 * len(graph.edges)) # NOTE: due to branching in graph, edges can be traversed by DFS multiple times
+    # taking max allows traversal of edges multiple times
+    # NOTE: A grid graph is possible, so DFS could potentially explore 4 times the edge set for a given start node through backtracking
+
+    
+    for start in graph.nodes.values(): # DFS begins only from nodes satisfying indegree(v)=0
+        if start.in_edges:
+            continue
+
+        # initialize
+        path = [start]
+        used = set()
+        steps = 0
+
+        def dfs(node: Node) -> None:
+            """
+            Description:
+                - recursively dfs exploring unused outgoing edges
+                - updates the longest discovered path
+
+            Input:
+                - node (Node): current node in traversal
+
+            Output:
+                - None
+            """
+
+            if len(path) > len(best_path):
+                best_path[:] = path
+
+            for edge in node.out_edges:
+
+                if (steps >= budget or len(best_path) == len(graph.edges) + 1):
+                    return
+
+                if edge not in used: # edge used yet
+                    steps += 1 # increment counter
+                    used.add(edge)
+                    path.append(edge.target)
+
+                    dfs(edge.target) # recurse on next node
+
+                    path.pop()
+                    used.remove(edge)
+
+        dfs(start)
+
+    return best_path
