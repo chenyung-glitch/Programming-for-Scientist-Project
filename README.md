@@ -14,9 +14,16 @@ In this README.md file, you will find a list of files and their descriptions, ou
 * [X] Eulerian path traversal and sequence reconstruction
 * [X] Deterministic synthetic dataset with known ground truth
 * [X] Unit tests for generation, graph construction, and reconstruction
-* [X] De Bruijn graph and traversal visualization
-* [ ] Coverage-versus-accuracy experiments (future milestone)
-* [ ] Accuracy evaluation with Levenshtein distance (future milestone)
+* [X] Saved example figures
+* [ ] Final checklist before submission (contribution, functions make sense)
+  * [ ] de_brujin.py
+  * [X] genome.py
+  * [ ] levenshtein.py
+  * [ ] main.py
+  * [ ] test.py
+  * [ ] visualization.py
+* [ ] Re-run and validate coverage-versus-accuracy experiments
+* [X] Levenshtein accuracy metric and replicate summaries
 * [ ] Sequencing error simulation (future milestone)
 
 ---
@@ -34,6 +41,10 @@ CONTRIBUTING.md
 README.md
 
 - File containing overview of our project, including file, class, and function heirarchy, structure, and brief description.
+
+documentation.md
+
+- Scientific background, saved results, example figures, and limitations of the assembly experiments.
 
 requirements.txt
 
@@ -59,13 +70,13 @@ de_brujin.py
 
 * File containing the `Node`, `Edge`, and `DeBruijnGraph` classes, the Eulerian path traversal, and sequence reconstruction.
 
-graph_visualization.py
+visualization.py
 
-* File containing the Matplotlib figures for the graph, the Eulerian traversal, and the whole pipeline.
+* File containing the Matplotlib plots for the coverage and k-mer accuracy sweep.
 
 figures/
 
-* Generated PNG figures used in this README. Recreate them with `python main.py --visualize`.
+* Saved example and experiment figures discussed in [documentation.md](documentation.md).
 
 data/small_dataset.py
 
@@ -77,42 +88,37 @@ data/small_dataset.py
 
 ### genome.py
 
-| Function | Input | Output | Status |
-| --- | --- | --- | --- |
-| `generate_random_genome(g_length)` | genome length | random string over `A, T, C, G` | implemented |
+| Function                                                    | Input                           | Output                                            | Status      |
+| ----------------------------------------------------------- | ------------------------------- | ------------------------------------------------- | ----------- |
+| `generate_random_genome(g_length)`                        | genome length                   | random string over `A, T, C, G`                 | implemented |
 | `generate_random_short_reads(genome, r_length, r_number)` | genome, read length, read count | list of `r_number` reads of length `r_length` | implemented |
-| `generate_kmer(read, k_length)` | one read, k | list of overlapping k-mers of that read | implemented |
-| `generate_kmers_for_read_list(read_list, k_length)` | reads, k | concatenated k-mer list for all reads | implemented |
+| `generate_kmer(read, k_length)`                           | one read, k                     | list of overlapping k-mers of that read           | implemented |
+| `generate_kmers_for_read_list(read_list, k_length)`       | reads, k                        | concatenated k-mer list for all reads             | implemented |
 
 ### de_brujin.py
 
-| Class / Function | Purpose | Status |
-| --- | --- | --- |
-| `Node` | one `(k-1)`-mer, with `in_edges` and `out_edges` | implemented |
-| `Edge` | one k-mer, with `source` and `target` nodes | implemented |
-| `DeBruijnGraph.add_kmer(kmer)` | add one k-mer as a directed edge between two `(k-1)`-mers | implemented |
-| `DeBruijnGraph.find_start_node()` | validate degrees and return the Eulerian start node, or `None` | implemented |
-| `eulerian_path(graph)` | Hierholzer traversal returning the ordered node path, or `None` | implemented |
-| `path_to_sequence(path)` | rebuild a DNA string from an ordered node path | implemented |
+| Class / Function                    | Purpose                                                           | Status      |
+| ----------------------------------- | ----------------------------------------------------------------- | ----------- |
+| `Node`                            | one `(k-1)`-mer, with `in_edges` and `out_edges`            | implemented |
+| `Edge`                            | one k-mer, with `source` and `target` nodes                   | implemented |
+| `DeBruijnGraph.add_kmer(kmer)`    | add one k-mer as a directed edge between two `(k-1)`-mers       | implemented |
+| `DeBruijnGraph.find_start_node()` | validate degrees and return the Eulerian start node, or `None`  | implemented |
+| `eulerian_path(graph)`            | Hierholzer traversal returning the ordered node path, or `None` | implemented |
+| `path_to_sequence(path)`          | rebuild a DNA string from an ordered node path                    | implemented |
 
 ### data/small_dataset.py
 
-| Name | Contents | Status |
-| --- | --- | --- |
-| `SMALL_EXAMPLE` | reference `ATGCGT`, reads `["ATGC", "GCGT"]`, `k = 3` | implemented |
-| `LARGER_EXAMPLE` | reference `ACGTTGCA`, reads `["ACGTT", "GTTGCA"]`, `k = 4` | implemented |
-| `get_dataset(name)` | look up one fixture by name | implemented |
+| Name                  | Contents                                                         | Status      |
+| --------------------- | ---------------------------------------------------------------- | ----------- |
+| `SMALL_EXAMPLE`     | reference `ATGCGT`, reads `["ATGC", "GCGT"]`, `k = 3`      | implemented |
+| `LARGER_EXAMPLE`    | reference `ACGTTGCA`, reads `["ACGTT", "GTTGCA"]`, `k = 4` | implemented |
+| `get_dataset(name)` | look up one fixture by name                                      | implemented |
 
-### graph_visualization.py
+### visualization.py
 
-| Function | Purpose | Status |
-| --- | --- | --- |
-| `graph_elements(graph)` | read nodes, edges, roles, and layout out of the graph | implemented |
-| `ordered_edges_for_path(graph, path)` | map an Eulerian node path onto distinct `Edge` instances | implemented |
-| `visualize_debruijn_graph(graph, output_path=None)` | draw nodes, directed k-mer edges, start/end highlights | implemented |
-| `visualize_eulerian_path(graph, path, output_path=None)` | draw the graph plus the numbered traversal | implemented |
-| `visualize_sequence_reconstruction(reference, reads, kmers, assembled, k=None, output_path=None)` | educational four-stage pipeline figure | implemented |
-| `create_all_figures(...)` | write all three PNGs into one directory | implemented |
+| Function | Purpose |
+| --- | --- |
+| `plot_results(results, mean_coverages)` | plot mean assembly accuracy and sample standard deviation across replicates |
 
 ---
 
@@ -135,7 +141,7 @@ only the last base of every following node.
 ## 4. Running the demonstration
 
 ```bash
-python main.py
+python main.py --small_example
 ```
 
 Expected output for the deterministic example:
@@ -163,17 +169,12 @@ An optional seeded random example runs the same pipeline on a randomly generated
 genome. The seed is fixed, so the run is reproducible:
 
 ```bash
-python main.py --random
+python main.py --random_example
 ```
 
-The visualization mode writes the three milestone figures described in section 6:
-
-```bash
-python main.py --visualize
-```
-
-The two flags can be combined (`python main.py --random --visualize`); the
-figures always come from the deterministic fixture so that they stay reproducible.
+The coverage and k-mer sweep is available with `python main.py --results`; see
+[documentation.md](documentation.md) for the experiment settings, saved plots,
+and current run limitations.
 
 ## 5. Running the tests
 
@@ -185,36 +186,18 @@ The suite covers genome generation (alphabet, length, reproducibility), read
 generation (count, length, substring property), k-mer generation (overlap,
 edge cases), graph construction (nodes, edges, adjacency, shared nodes), the
 deterministic reconstructions, duplicate k-mers being kept as separate edges,
-and invalid configurations (disconnected graphs, unbalanced degrees, multiple
-start nodes, empty graph).
+invalid configurations (disconnected graphs, unbalanced degrees, multiple
+start nodes, empty graph), and Levenshtein distance.
 
-## 6. Graph Visualization
+## 6. Saved figures
 
-`graph_visualization.py` only *draws* what the assembly pipeline already built.
-Nodes, edges, path order, and labels are read out of the real `DeBruijnGraph`
-object, so a figure can never drift away from the data structure.
-
-```bash
-python main.py --visualize
-```
-
-Output (paths are printed by the script):
-
-```
-figures/
-    debruijn_graph.png
-    eulerian_traversal.png
-    sequence_reconstruction.png
-```
-
-The Matplotlib backend is set to `Agg`, so nothing opens a window and the figures
-can be generated headlessly (server, CI, `ssh`). The layout is deterministic:
-nodes are ordered by topological level, so a linear chain is drawn in a straight
-row and repeated runs produce identical pixels.
+The repository includes saved example and experiment figures under `figures/`.
+Their scientific context, captions, results, and reproducibility caveats are
+provided in [documentation.md](documentation.md).
 
 ### De Bruijn graph
 
-![De Bruijn graph of the small fixture](figures/debruijn_graph.png)
+![De Bruijn graph of the small fixture](figures/example_debruijn_graph.png)
 
 Every node is a `(k-1)`-mer and every arrow is a k-mer pointing from its prefix to
 its suffix; for `k = 3` the chain is
@@ -225,21 +208,16 @@ loops, so no edge is hidden or merged.
 
 ### Eulerian traversal
 
-![Eulerian traversal](figures/eulerian_traversal.png)
+![Eulerian traversal](figures/example_eulerian_traversal.png)
 
 The same graph with the traversal drawn on top: each used edge is numbered in
 traversal order and coloured along a gradient, unused edges stay grey. The
 reconstructed sequence is printed under the figure. When the graph has no valid
 Eulerian path, the figure says so instead of drawing an invented route.
 
-`eulerian_path()` returns `Node` objects, not edges. `ordered_edges_for_path()`
-resolves each step to the actual `Edge` instance by consuming a private copy of
-each node's `out_edges`, so two identical k-mers are never mapped to the same
-edge and the graph itself is never modified.
-
 ### Sequence reconstruction
 
-![Sequence reconstruction pipeline](figures/sequence_reconstruction.png)
+![Sequence reconstruction pipeline](figures/example_sequence_reconstruction.png)
 
 The four stages of the pipeline on one set of nucleotide blocks, using the same
 base colours throughout: the reference genome, the input reads placed at their
@@ -270,9 +248,8 @@ reference.
 * expected assembly: `ATGCGT`
 
 The datasets are hand-written constants, not downloaded data and not random
-samples. No external dataset, network access, or multi-thousand-sequence
-simulation is used, and `--random` reseeds with a fixed value so results do not
-drift between runs.
+samples. No external dataset or network access is used. The optional
+`--random_example` mode uses a fixed seed.
 
 ## 8. Current limitations of the assembler
 
@@ -292,13 +269,16 @@ drift between runs.
 * **Duplicate k-mer degree caveat.** Parallel edges can push a node's degree
   difference beyond `±1`, and such a graph is correctly reported as having no
   Eulerian path rather than being silently "repaired".
-* **No accuracy metrics.** There is no Levenshtein distance, no coverage sweep,
-  and no statistics yet.
+* **Experimental results need revalidation.** Levenshtein-based accuracy and a
+  coverage sweep are present, but the current sweep can hit a recursion limit
+  and the current coverage helper reports an incorrect measured-coverage value.
+  See [documentation.md](documentation.md) before interpreting the archived
+  plots as reproducible results.
 
 ## 9. Deliberately unfinished (future milestones)
 
-* Coverage-versus-accuracy experiments and parameter sweeps over k.
-* Levenshtein-distance based accuracy evaluation, means, and standard deviations.
+* Reliable, recursion-safe coverage-versus-accuracy experiments and parameter
+  sweeps over k.
 * Sequencing error simulation and error correction.
 * Graph simplification (bubble and tip removal, unitig compaction).
 * Alternative genome models (different base distributions, Markov chains).
@@ -318,13 +298,8 @@ occurred. The tests therefore separate two questions: does the traversal use
 every edge exactly once, and does the assembled sequence match the known
 reference. Only the second question is a claim about accuracy.
 
-## 11. Recursive DFS experiment
+## 11. Scientific documentation
 
-The copied coverage and assembly experiment is in
-[`recursive_dfs_experiment.py`](./recursive_dfs_experiment.py). Its functions and
-the added helpers in [`genome.py`](./genome.py) and
-[`de_brujin.py`](./de_brujin.py) are preserved from the nested snapshot without
-algorithm edits. The copied `generate_reads_for_coverage()` and
-`dfs_longest_path()` currently raise runtime errors in their original
-implementations; the experiment is therefore not currently runnable without
-further changes.
+See [`documentation.md`](./documentation.md) for assembly theory, worked
+examples, saved experiment results, usage, and current reproducibility
+limitations.
