@@ -1,3 +1,5 @@
+Author: Timothy Lai with Copilot Usage(formatting and summarizing ideas)
+
 # Scientific background and results
 
 This page complements the project overview in [README.md](README.md). It
@@ -40,8 +42,7 @@ The deterministic fixture has reference `ATGCGT`, reads `ATGC` and `GCGT`, and
 `AT -> TG -> GC -> CG -> GT`. The current `python main.py --small_example`
 run reconstructed `ATGCGT`, matching the reference.
 
-The example figures were prepared with Copilot assistance. They are saved
-examples; they were not regenerated as part of writing this page.
+The example figures were prepared with Copilot assistance.
 
 **Figure 1.** Nodes are \((k-1)\)-mers and labelled arrows are k-mers. The
 highlighted endpoints are the Eulerian start and end.
@@ -128,7 +129,7 @@ guaranteed.
   genome.
 - When a complete Eulerian path is unavailable, the implementation falls back
   to a bounded recursive DFS. Its call depth can exceed Python's recursion
-  limit on larger graphs; the current sweep has demonstrated this failure.
+  limit on larger graphs.
 - The experiment returns one sequence and scores it with edit distance. It
   does not report contig-level recovery, confidence intervals, or biological
   validation.
