@@ -7,6 +7,8 @@ def plot_results(results, mean_coverages):
 
     results[(target_coverage, k)] = list of replicate accuracies
     mean_coverages[target_coverage] = mean measured genome coverage (%)
+
+    author: ethan lucsik
     """
     coverages = sorted(mean_coverages)
     k_values = sorted({k for coverage, k in results})
