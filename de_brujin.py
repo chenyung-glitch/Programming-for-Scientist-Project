@@ -45,6 +45,9 @@ NOTE: condensing overlapped structures into shared nodes is very helpful for cre
 
 
 class Node:
+    """
+    author: ethan lucsik
+    """
     def __init__(self, node_key):
         self.node_key = node_key # each node is the (k-1)-mer
         self.out_edges = [] # store in + out edges to create adjacency list
@@ -52,6 +55,9 @@ class Node:
 
 
 class Edge:
+    """
+    author: ethan lucsik
+    """
     def __init__(self, kmer, source, target):
         self.kmer = kmer # NOTE: edges represent k-mers!!
         self.source = source # store prefix and suffix of k-mer to define node
@@ -59,6 +65,9 @@ class Edge:
 
 
 class DeBruijnGraph:
+    """
+    author: ethan lucsik
+    """
     def __init__(self):
         self.nodes = {} # string mapped to node object, EX: "AT": Node("AT")
         self.edges = [] # list of k-mer edges as strings EX: ATG, TGC, etc.
@@ -103,6 +112,8 @@ class DeBruijnGraph:
         caught in eulerian_path(), because the traversal cannot consume every
         edge. Nodes left with no edges at all are ignored, they do not affect
         edge traversal.
+
+        author: ethan lucsik, chenyun guan
         """
 
         start_candidates = [] # nodes with out_degree - in_degree == 1
@@ -139,6 +150,9 @@ class DeBruijnGraph:
 
 
 def eulerian_path(graph):
+    """
+    author: ethan lucisk
+    """
     start_node = graph.find_start_node() # return the start node
     path = [] # initialize path var
     
@@ -174,6 +188,9 @@ def eulerian_path(graph):
 
 
 def path_to_sequence(path):
+    """
+    author: ethan lucisk
+    """
     if not path: # no input
         return ""
 
@@ -198,6 +215,8 @@ def dfs_longest_path(graph: DeBruijnGraph, max_steps: int = 2000) -> list[Node]:
 
     Output:
         - best_path (list[Node]): longest residual assembly discovered
+    
+    author: ethan lucsik
     """
 
     if max_steps < 1:
@@ -230,6 +249,7 @@ def dfs_longest_path(graph: DeBruijnGraph, max_steps: int = 2000) -> list[Node]:
             Output:
                 - None
             """
+            nonlocal steps
 
             if len(path) > len(best_path):
                 best_path[:] = path
@@ -250,5 +270,8 @@ def dfs_longest_path(graph: DeBruijnGraph, max_steps: int = 2000) -> list[Node]:
                     used.remove(edge)
 
         dfs(start)
+
+        if len(best_path) == len(graph.edges) + 1:
+            break
 
     return best_path
