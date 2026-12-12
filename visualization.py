@@ -8,7 +8,7 @@ def plot_results(results, mean_coverages):
     results[(target_coverage, k)] = list of replicate accuracies
     mean_coverages[target_coverage] = mean measured genome coverage (%)
 
-    author: ethan lucsik
+    author: ethan lucsik + Claude
     """
     coverages = sorted(mean_coverages)
     k_values = sorted({k for coverage, k in results})
@@ -16,7 +16,7 @@ def plot_results(results, mean_coverages):
     averages = {key: mean(values) for key, values in results.items()}
     deviations = {key: stdev(values) for key, values in results.items()}
 
-    # Figure 1: 3D relationship between coverage, k and accuracy.
+    # Figure 1: coverage, k and accuracy (XYZ Graph)
     x, y, z = [], [], []
     for coverage in coverages:
         for k in k_values:
@@ -38,7 +38,7 @@ def plot_results(results, mean_coverages):
     fig.tight_layout()
     fig.savefig("assembly_accuracy_3d.png", dpi=200, bbox_inches="tight")
 
-    # Figure 2: two subplots, with error bars of +/- one sample SD.
+    # Figure 2: both subplots (L coverage const., R k-mer const.)
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15, 7))
     colors = plt.get_cmap("tab20").colors
 
