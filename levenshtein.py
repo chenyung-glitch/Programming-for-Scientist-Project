@@ -7,6 +7,7 @@ def levenshtein_distance(first: str, second: str) -> int:
     An edit is one insertion, deletion, or substitution. The implementation
     keeps only the previous row of the dynamic-programming table, so its
     memory use grows with the length of the shorter input.
+    Author: Chenyun Guan
     """
     if len(first) < len(second):
         first, second = second, first
