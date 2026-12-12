@@ -277,6 +277,10 @@ def run_experiment(genome_length, read_length, coverages, k_values, replicates):
 
 
 def main():
+    # Run the full assembly simulation across varying coverage and k-mer lengths,
+    # using a fixed random seed for reproducibility, and visualize the aggregated results.
+    # input genome_length, read_length, coverages (list), k_values (list), replicates
+    # Note: read length should not exceed genome length. Err message will be raised
 
     arguments = sys.argv[1:]
 
