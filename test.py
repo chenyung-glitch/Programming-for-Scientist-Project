@@ -6,6 +6,7 @@ Run with:
 
 The tests use only the standard library (unittest + random) so that no extra
 dependency is needed beyond requirements.txt.
+Author: Claude (test cases written with LLM)
 """
 
 import random
